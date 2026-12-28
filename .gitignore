@@ -1,0 +1,22 @@
+# Photos and results stay local
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+*.heic
+
+# The one image used in the README
+!/lab_ab_compare.jpg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets and local settings
+.env
+.claude/
+.vscode/
