@@ -7,8 +7,11 @@
 *.webp
 *.heic
 
-# The one image used in the README
-!/lab_ab_compare.jpg
+# Final results and their masks
+!/kitchen_fixed_v8.jpg
+!/kitchen_mask_v8.jpg
+!/living_fixed_v7.jpg
+!/living_mask_v3.jpg
 
 # Python
 __pycache__/
