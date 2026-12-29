@@ -58,7 +58,3 @@ python living_final7.py
 
 - The polygons are drawn by hand for these two photos. Another photo needs its own.
 - The original photos are not included in this repository.
-
-## Photo credit
-
-Living room photo: Maksym Vakhtbovych, as named in the photo's metadata. The version shown here is edited.
