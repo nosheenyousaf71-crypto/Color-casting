@@ -1,24 +1,10 @@
 # Color casting
 
-Python scripts that remove color casts from two interior photos, a kitchen and a living room. Each cast is corrected inside its own soft mask, so the rest of the photo is not white balanced as a whole.
-
-## Kitchen
-
-![Kitchen, final result](kitchen_fixed_v8.jpg)
-
-![Kitchen mask](kitchen_mask_v8.jpg)
-
-*Mask. Blue: color cast. Orange: glare, lamp glow and the view through the window.*
-
-## Living room
-
-![Living room, final result](living_fixed_v7.jpg)
-
-![Living room mask](living_mask_v3.jpg)
-
-*Mask of the first step. Blue: cove light spill. Orange: floor glare. Later steps also correct the walls, window, shelf, cabinets and kitchen passage; their masks are built in the code.*
+Python scripts that remove color casts from interior and exterior photos. Each cast is corrected inside its own soft mask, so the rest of the photo is not white balanced as a whole.
 
 ## How it works
+
+This describes the first two photos, a kitchen and a living room. The numbered photos follow below.
 
 1. Hand-drawn polygons, combined with color and brightness limits, select each area. The mask edges are soft.
 2. Inside a mask, the LAB `a` and `b` channels move to neutral, or to the color of clean wood on the floor.
@@ -54,7 +40,18 @@ python living_final7.py
 
 `living_fix.py` and `living_spill.py` are earlier versions. The later scripts import functions from them, so they are needed but do not have to be run.
 
+## Numbered photos (02 to 08)
+
+These scripts read `NN_true.jpg` from the project folder. Masks come from SegFormer, Depth Anything V2, HQ-SAM and ViTMatte, plus outlines measured by hand. The correction changes LAB `a` and `b`; lightness changes only in a few chosen places.
+
+- `room02_seg_depth.py`, `roomNN_edges.py`, `room07_stools.py`, `room08_*.py`: build the masks.
+- `color casting v2/living_mask.py NN` and `color casting v2/living_final.py NN`: mask and correction for photos 02, 03, 05, 06 and 07.
+- `cast_delta.py`: correction for photo 04. `roomNN_work/floor.json` holds its hand-measured areas.
+- `room08_final.py`: correction for photo 08.
+
+The mask steps also need `torch`, `transformers`, `huggingface_hub` and `segment_anything_hq`, which are not in `requirements.txt`.
+
 ## Limits
 
-- The polygons are drawn by hand for these two photos. Another photo needs its own.
-- The original photos are not included in this repository.
+- The polygons are drawn by hand for these photos. Another photo needs its own.
+- The photos, results and mask data are not included in this repository.
