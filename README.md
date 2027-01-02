@@ -60,8 +60,27 @@ python kitchen2_final.py
 python kitchen2_v2.py
 ```
 
-- Version 1, `kitchen2_final.py`: only white surfaces go to neutral, lightness stays. Result `kitchen2_final.jpg`, side-by-side `kitchen2_compare.jpg`.
-- Version 2, `kitchen2_v2.py`: whites become a soft warm white and brighter, walls a calm beige, worktop and dishwasher neutral grey, wood no more saturated than the original. Result `kitchen2_final_v2.jpg`, side-by-side `kitchen2_before_after_v2.jpg`. It also prints the average LAB values before and after.
+### Version 1
+
+`kitchen2_final.py`: the yellow cast is taken off the white surfaces only (ceiling, cabinets, doors, trim, stairs). They go to fully neutral and lightness stays as it was. Full size: [kitchen2_final.jpg](kitchen2_final.jpg)
+
+![Version 1, before and after](kitchen2_compare.jpg)
+
+### What changed from version 1 to version 2
+
+The mask was good and stayed the same. The colors were reworked, starting again from the original photo:
+
+| Area | Version 1 | Version 2 |
+|---|---|---|
+| Ceiling | flat dark grey | brighter, very slightly warm white |
+| Cabinets, doors, trim, railing | looked blue | clean soft white |
+| Walls | looked more orange next to the neutral whites | soft natural beige |
+| Worktop and dishwasher | looked pink-brown | neutral grey, reflections kept |
+| Wood floor and table | unchanged | natural wood color, slightly less saturated than the original |
+
+### Version 2
+
+`kitchen2_v2.py`: the result after these changes. It also prints the average LAB values before and after. Full size: [kitchen2_final_v2.jpg](kitchen2_final_v2.jpg)
 
 ![Version 2, before and after](kitchen2_before_after_v2.jpg)
 
