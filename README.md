@@ -51,7 +51,21 @@ These scripts read `NN_true.jpg` from the project folder. Masks come from SegFor
 
 The mask steps also need `torch`, `transformers`, `huggingface_hub` and `segment_anything_hq`, which are not in `requirements.txt`.
 
+## Kitchen 2
+
+Both scripts read the original, saved as `kitchen 2.jpg` in the project folder, and use the same hand-measured mask.
+
+```
+python kitchen2_final.py
+python kitchen2_v2.py
+```
+
+- Version 1, `kitchen2_final.py`: only white surfaces go to neutral, lightness stays. Result `kitchen2_final.jpg`, side-by-side `kitchen2_compare.jpg`.
+- Version 2, `kitchen2_v2.py`: whites become a soft warm white and brighter, walls a calm beige, worktop and dishwasher neutral grey, wood no more saturated than the original. Result `kitchen2_final_v2.jpg`, side-by-side `kitchen2_before_after_v2.jpg`. It also prints the average LAB values before and after.
+
+![Version 2, before and after](kitchen2_before_after_v2.jpg)
+
 ## Limits
 
 - The polygons are drawn by hand for these photos. Another photo needs its own.
-- The photos, results and mask data are not included in this repository.
+- The original photos, mask data and other results are not included in this repository. Only the results and side-by-sides of Kitchen 2 are.
